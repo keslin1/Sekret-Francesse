@@ -28,8 +28,8 @@ async function makeXlsx(d) {
   const S = Styles(); S.get({});
   const st = {
     title: S.get({ fill: BLUE, b: 1, sz: 26, h: 'center', box: 1 }),
-    dateL: S.get({ fill: GREEN, b: 1, h: 'center', box: 1 }),
-    dateV: S.get({ fmt: 14, sz: 14, h: 'center', box: 1 }),
+    dateL: S.get({ fill: GREEN, b: 1, sz: 14, h: 'center', box: 1 }),
+    dateV: S.get({ fill: 'E2F0D9', b: 1, sz: 16, h: 'center', box: 1 }),
     band: S.get({ fill: GREEN, b: 1, sz: 24, h: 'center', box: 1 }),
     hOr: S.get({ fill: ORANGE, b: 1, h: 'center', box: 1 }),
     gold: S.get({ fill: GOLD, b: 1, box: 1 }),
@@ -54,9 +54,13 @@ async function makeXlsx(d) {
   const v50 = d.v50a + d.v50b;
 
   band(1, 'F', 'RAPPORT VENTE CLEAR GAS - JOURNALIER', st.title, 48);
-  put('A2', 'DATE:', st.dateL);
-  'BCDEF'.split('').forEach((c, i) => put(c + 2, i ? '' : serial(d.date), st.dateV));
-  merges.push('B2:F2'); heights[2] = 26; heights[3] = 10;
+  const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const jr = JOURS[d.date.getDay()];
+  const dateLongue = `${jr[0].toUpperCase()}${jr.slice(1)} ${d.date.getDate()} ${MOIS[d.date.getMonth()]} ${d.date.getFullYear()}`;
+  put('A2', 'DATE', st.dateL);
+  'BCDEF'.split('').forEach((c, i) => put(c + 2, i ? '' : dateLongue, st.dateV));
+  merges.push('B2:F2'); heights[2] = 32; heights[3] = 10;
 
   band(4, 'F', 'COMPTEUR MICRO CENTRE BERO', st.band, 39);
   ['', 'Meter Ouverture', 'Meter Fermeture', 'Gallons Vendus', 'PRIX Gallon', 'TOTAL'].forEach((t, i) => put('ABCDEF'[i] + 5, t, st.hOr));
@@ -96,10 +100,12 @@ async function makeXlsx(d) {
   });
   put('C20', 'total', st.totL); put('D20', tot, st.totV, 'D16+D17+D18+D19'); heights[20] = 30;
 
+  const SS = [], ssMap = {};
+  const si = (t) => { if (!(t in ssMap)) { ssMap[t] = SS.length; SS.push(t); } return ssMap[t]; };
   const cell = (ref, { v, s, f }) => {
     if (v === '' || v === undefined) return `<c r="${ref}" s="${s}"/>`;
     if (typeof v === 'number') return `<c r="${ref}" s="${s}">${f ? `<f>${f}</f>` : ''}<v>${v}</v></c>`;
-    return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
+    return `<c r="${ref}" s="${s}" t="s"><v>${si(v)}</v></c>`;
   };
   const sheetData = Object.keys(rows).map(Number).sort((a, b) => a - b).map((r) => `<row r="${r}"${heights[r] ? ` ht="${heights[r]}" customHeight="1"` : ''}>${Object.keys(rows[r]).sort().map((c) => cell(c + r, rows[r][c])).join('')}</row>`).join('');
   const W = [37.7, 18.3, 18.7, 20.7, 18.4, 22, 30];
@@ -111,12 +117,13 @@ async function makeXlsx(d) {
   const P = 'http://schemas.openxmlformats.org/package/2006/relationships';
   const O = 'application/vnd.openxmlformats-officedocument.spreadsheetml';
   const zip = new JSZip();
-  zip.file('[Content_Types].xml', `${X}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${O}.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${O}.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${O}.styles+xml"/></Types>`);
+  zip.file('[Content_Types].xml', `${X}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${O}.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${O}.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${O}.styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="${O}.sharedStrings+xml"/></Types>`);
   zip.file('_rels/.rels', `${X}<Relationships xmlns="${P}"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
   zip.file('xl/workbook.xml', `${X}<workbook xmlns="${NS}" xmlns:r="${R}"><sheets><sheet name="JOUR" sheetId="1" r:id="rId1"/></sheets><calcPr fullCalcOnLoad="1"/></workbook>`);
-  zip.file('xl/_rels/workbook.xml.rels', `${X}<Relationships xmlns="${P}"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`);
+  zip.file('xl/_rels/workbook.xml.rels', `${X}<Relationships xmlns="${P}"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/><Relationship Id="rId3" Type="${R}/sharedStrings" Target="sharedStrings.xml"/></Relationships>`);
   zip.file('xl/styles.xml', S.xml());
   zip.file('xl/worksheets/sheet1.xml', sheet);
+  zip.file('xl/sharedStrings.xml', `${X}<sst xmlns="${NS}" count="${SS.length}" uniqueCount="${SS.length}">${SS.map((t) => `<si><t xml:space="preserve">${esc(t)}</t></si>`).join('')}</sst>`);
   return zip.generateAsync({ type: 'blob', mimeType: `${O}.sheet` });
 }
 

@@ -1,5 +1,5 @@
 // Cache hors connexion. Changez le numero de version a chaque mise a jour des fichiers.
-const V = 'cg-v2';
+const V = 'cg-v3';
 const LOCAL = ['./', 'index.html', 'style.css', 'app.js', 'excel.js', 'manifest.json', 'cleargas.jpg', 'francesse.jpg'];
 const JSZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
 
