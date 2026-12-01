@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ht">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +15,7 @@
 <!-- Verrouillage -->
 <section id="lock" class="ecran actif">
   <img src="francesse.jpg" class="logo-lock" alt="Clear Gas">
-  <h1 id="lock-titre">Antre kòd ou a</h1>
+  <h1 id="lock-titre">Saisissez votre code</h1>
   <div class="dots" id="dots"></div>
   <p class="err" id="lock-err"></p>
   <div class="pad" id="pad"></div>
@@ -25,95 +25,129 @@
 <section id="menu" class="ecran">
   <header class="entete">
     <img src="francesse.jpg" class="photo" alt="">
-    <div class="qui"><b>Bonjou, Mme Francesse</b><span>Sekretè, Clear Gas</span></div>
+    <div class="qui"><b>Bonjour, Mme Francesse</b><span>Secrétaire, Clear Gas</span></div>
     <img src="cleargas.jpg" class="logo-mini" alt="">
   </header>
   <div class="cartes">
-    <button class="carte bleu" data-go="rapo"><span class="emo">📋</span><div><b>Rapò chak jou</b><span>Rapò vant chak jou, ekspòte an Excel</span></div><em>›</em></button>
-    <button class="carte vert" data-go="fich"><span class="emo">🧾</span><div><b>Fich antrepriz</b><span>Yon fich pa antrepriz, enprime oswa PDF</span></div><em>›</em></button>
-    <button class="carte bleu" data-go="istwo"><span class="emo">🕘</span><div><b>Istorik</b><span>Tout rapò ak fich ki anrejistre</span></div><em>›</em></button>
+    <button class="carte bleu" data-go="rapo"><span class="emo">📋</span><div><b>Rapport journalier</b><span>Rapport de vente du jour, export Excel</span></div><em>›</em></button>
+    <button class="carte vert" data-go="fich"><span class="emo">🧾</span><div><b>Fiches de vente</b><span>Une fiche par client, impression ou PDF</span></div><em>›</em></button>
+    <button class="carte bleu" data-go="istwo"><span class="emo">🕘</span><div><b>Historique</b><span>Tous les rapports et fiches enregistrés</span></div><em>›</em></button>
   </div>
-  <button class="lien" id="fermer">Fèmen aplikasyon an</button>
+  <button class="lien" id="fermer">Fermer l’application</button>
 </section>
 
 <!-- Rapport journalier -->
 <section id="rapo" class="ecran">
-  <header class="entete"><button class="retour" data-go="menu">‹</button><b>Rapò chak jou</b></header>
+  <header class="entete"><button class="retour" data-go="menu">‹</button><b>Rapport journalier</b></header>
   <div class="corps">
-    <label class="champ">Dat<input type="date" id="r-date" class="in"></label>
+    <label class="champ">Date<input type="date" id="r-date" class="in"></label>
     <p class="msg" id="r-msg"></p>
 
     <div class="bloc">
-      <h2 class="bleu">Konto Micro Centre Bero</h2>
+      <h2 class="bleu">Micro centre Bero</h2>
       <div class="grille3">
-        <label class="champ">Meter ouvèti<input id="r-mo" class="in ri" inputmode="decimal"></label>
-        <label class="champ">Meter fèmti<input id="r-mf" class="in ri" inputmode="decimal"></label>
-        <label class="champ">Pri galon<input id="r-pg" class="in ri" inputmode="decimal"></label>
+        <label class="champ">Meter d’ouverture<input id="r-mo" class="in ri" inputmode="decimal"></label>
+        <label class="champ">Meter de fermeture<input id="r-mf" class="in ri" inputmode="decimal"></label>
+        <label class="champ">Prix du gallon<input id="r-pg" class="in ri" inputmode="decimal"></label>
       </div>
-      <div class="calc"><span>Galon vann</span><b id="r-gal">0</b></div>
+      <div class="calc"><span>Gallons vendus</span><b id="r-gal">0</b></div>
       <div class="calc"><span>Total</span><b id="r-tot">0 G</b></div>
-      <label class="champ">Vant kach (si genyen)<input id="r-cash" class="in ri" inputmode="decimal" placeholder="Kite vid si pa gen"></label>
+      <label class="champ">Vente cash (si applicable)<input id="r-cash" class="in ri" inputmode="decimal" placeholder="Laissez vide s’il n’y en a pas"></label>
     </div>
 
     <div class="bloc">
-      <h2 class="vert">Stòk Clear Gas</h2>
-      <p class="sous">Bonbòn disponib ouvèti</p>
+      <h2 class="vert">Stock Clear Gas</h2>
+      <p class="sous">Bonbonnes disponibles à l’ouverture</p>
       <div class="grille3">
         <label class="champ">25 lbs<input id="r-oa" class="in ri" inputmode="numeric"></label>
         <label class="champ">50 lbs<input id="r-ob" class="in ri" inputmode="numeric"></label>
         <label class="champ">100 lbs<input id="r-oc" class="in ri" inputmode="numeric"></label>
       </div>
-      <p class="sous">Bonbòn ki vann jodi a</p>
+      <p class="sous">Bonbonnes vendues aujourd’hui</p>
       <div class="grille2">
-        <label class="champ">25 lbs (5 galon)<input id="r-va" class="in ri" inputmode="numeric" placeholder="0"></label>
-        <label class="champ">100 lbs (20 galon)<input id="r-vc" class="in ri" inputmode="numeric" placeholder="0"></label>
-        <label class="champ">50 lbs (10 galon)<input id="r-vb" class="in ri" inputmode="numeric" placeholder="0"></label>
-        <label class="champ">50 lbs (13 galon)<input id="r-vb13" class="in ri" inputmode="numeric" placeholder="0"></label>
+        <label class="champ">25 lbs (5 gallons)<input id="r-va" class="in ri" inputmode="numeric" placeholder="0"></label>
+        <label class="champ">100 lbs (20 gallons)<input id="r-vc" class="in ri" inputmode="numeric" placeholder="0"></label>
+        <label class="champ">50 lbs (10 gallons)<input id="r-vb" class="in ri" inputmode="numeric" placeholder="0"></label>
+        <label class="champ">50 lbs (13 gallons)<input id="r-vb13" class="in ri" inputmode="numeric" placeholder="0"></label>
       </div>
-      <div class="calc"><span>Disponib fèmti, 25 lbs</span><b id="r-fa">0</b></div>
-      <div class="calc"><span>Disponib fèmti, 50 lbs</span><b id="r-fb">0</b></div>
-      <div class="calc"><span>Disponib fèmti, 100 lbs</span><b id="r-fc">0</b></div>
+      <div class="calc"><span>Disponibles à la fermeture, 25 lbs</span><b id="r-fa">0</b></div>
+      <div class="calc"><span>Disponibles à la fermeture, 50 lbs</span><b id="r-fb">0</b></div>
+      <div class="calc"><span>Disponibles à la fermeture, 100 lbs</span><b id="r-fc">0</b></div>
     </div>
 
     <div class="bloc">
-      <h2 class="bleu">Vant bonbòn</h2>
-      <div class="calc"><span>Total bonbòn</span><b id="r-grand">0 G</b></div>
+      <h2 class="bleu">Vente de bonbonnes</h2>
+      <div class="calc"><span>Total bonbonnes</span><b id="r-grand">0 G</b></div>
     </div>
 
-    <button class="gros" id="r-save">Anrejistre epi ekspòte Excel</button>
+    <button class="gros" id="r-save">Enregistrer et exporter en Excel</button>
   </div>
 </section>
 
 <!-- Historique -->
 <section id="istwo" class="ecran">
-  <header class="entete"><button class="retour" data-go="menu">‹</button><b>Istorik</b></header>
+  <header class="entete"><button class="retour" data-go="menu">‹</button><b>Historique</b></header>
   <div class="corps">
-    <label class="champ">Mwa<input type="month" id="h-mois" class="in"></label>
-    <div class="onglets" id="h-tabs"><button data-tab="rapo" class="on">Rapò</button><button data-tab="fich">Fich</button></div>
+    <label class="champ">Mois<input type="month" id="h-mois" class="in"></label>
+    <div class="onglets" id="h-tabs"><button data-tab="rapo" class="on">Rapports</button><button data-tab="fich">Fiches</button></div>
     <div class="resume" id="h-resume"></div>
+    <button class="lien" id="h-all" type="button">Tout sélectionner / désélectionner</button>
     <div id="h-liste"></div>
   </div>
-</section>
-
-<!-- Fiches entreprises -->
-<section id="fich" class="ecran">
-  <header class="entete"><button class="retour" data-go="menu">‹</button><b>Fich antrepriz</b></header>
-  <div class="corps">
-    <label class="champ">Non antrepriz la<input id="f-ent" class="in" placeholder="Egzanp: Village Nadia"></label>
-    <label class="champ">Peryòd<input id="f-per" class="in"></label>
-    <h3 class="sous">Pwodwi yo</h3>
-    <div id="f-lignes"></div>
-    <button class="lien" id="f-add" type="button">+ Ajoute yon liy</button>
-    <h3 class="sous">Apèsi fich la</h3>
-    <div id="fiche" class="fiche"></div>
+  <div class="barre" id="h-barre">
+    <div class="barre-t"><span id="h-nb">0 élément sélectionné</span><button id="h-clear" type="button">Vider</button></div>
     <div class="deux">
-      <button class="gros vertb" id="f-save">Anrejistre</button>
-      <button class="gros" id="f-print">Enprime / PDF</button>
+      <button class="gros vertb" id="h-part" type="button">Partager les fichiers</button>
+      <button class="gros" id="h-mail" type="button">Ouvrir Gmail</button>
     </div>
-    <button class="lien" id="f-new" type="button">Nouvo fich</button>
+    <p class="note">Envoi de cleargashaiti@gmail.com vers hdmagloire@gmail.com : vérifiez que ce compte est actif dans Gmail.</p>
   </div>
 </section>
 
+<!-- Fiches de vente -->
+<section id="fich" class="ecran">
+  <header class="entete"><button class="retour" data-go="menu">‹</button><b>Fiches de vente</b></header>
+  <div class="corps">
+    <div class="bloc">
+      <h2 class="bleu">Client</h2>
+      <label class="champ">Type de client
+        <select id="f-type" class="in"><option value="entreprise">Entreprise</option><option value="personne">Personne</option></select>
+      </label>
+      <label class="champ"><span id="f-ent-t">Nom de l’entreprise</span><input id="f-ent" class="in" placeholder="Exemple : Les Cayes Dropshipping"></label>
+      <label class="champ">Adresse<input id="f-adr" class="in" placeholder="Rue, ville"></label>
+      <label class="champ">Téléphone<input id="f-tel" class="in" type="tel" inputmode="tel" placeholder="+509 …"></label>
+      <label class="champ">Période<input id="f-per" class="in"></label>
+    </div>
+
+    <h3 class="sous">Produits</h3>
+    <div id="f-lignes"></div>
+    <button class="lien" id="f-add" type="button">+ Ajouter une ligne</button>
+
+    <div class="bloc">
+      <h2 class="vert">Paiement</h2>
+      <label class="champ">Montant payé en cash (HTG)<input id="f-paye" class="in" inputmode="decimal" placeholder="0"></label>
+      <div class="calc"><span>Sous-total</span><b id="f-sous">0 G</b></div>
+      <div class="calc"><span>Montant à crédit</span><b id="f-cred">0 G</b></div>
+      <label class="champ">Mode de paiement
+        <select id="f-mode" class="in">
+          <option>Espèces</option><option>MonCash</option><option>NatCash</option><option>Virement bancaire</option><option>Chèque</option><option>Autre</option>
+        </select>
+      </label>
+      <label class="champ">Date de paiement<input type="date" id="f-dpay" class="in"></label>
+    </div>
+
+    <h3 class="sous">Aperçu de la fiche</h3>
+    <div id="fiche" class="fiche"></div>
+    <div class="deux">
+      <button class="gros vertb" id="f-save">Enregistrer</button>
+      <button class="gros" id="f-print">Imprimer / PDF</button>
+    </div>
+    <button class="lien" id="f-pdf" type="button">Télécharger le PDF</button>
+    <button class="lien" id="f-new" type="button">Nouvelle fiche</button>
+  </div>
+</section>
+
+<div id="pdf-zone"></div>
 <div id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
