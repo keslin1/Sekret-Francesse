@@ -1,0 +1,13 @@
+{
+  "name": "Clear Gas - Rapò",
+  "short_name": "Clear Gas",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E9EDF0",
+  "theme_color": "#0A9CD9",
+  "icons": [
+    { "src": "francesse.jpg", "sizes": "any", "type": "image/jpeg", "purpose": "any" }
+  ]
+}

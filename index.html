@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A9CD9">
+<title>Clear Gas</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="cleargas.jpg">
+<link rel="apple-touch-icon" href="cleargas.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Verrouillage -->
+<section id="lock" class="ecran actif">
+  <img src="francesse.jpg" class="logo-lock" alt="Clear Gas">
+  <h1 id="lock-titre">Antre kòd ou a</h1>
+  <div class="dots" id="dots"></div>
+  <p class="err" id="lock-err"></p>
+  <div class="pad" id="pad"></div>
+</section>
+
+<!-- Menu -->
+<section id="menu" class="ecran">
+  <header class="entete">
+    <img src="francesse.jpg" class="photo" alt="">
+    <div class="qui"><b>Bonjou, Mme Francesse</b><span>Sekretè, Clear Gas</span></div>
+    <img src="cleargas.jpg" class="logo-mini" alt="">
+  </header>
+  <div class="cartes">
+    <button class="carte bleu" data-go="rapo"><span class="emo">📋</span><div><b>Rapò chak jou</b><span>Rapò vant chak jou, ekspòte an Excel</span></div><em>›</em></button>
+    <button class="carte vert" data-go="fich"><span class="emo">🧾</span><div><b>Fich antrepriz</b><span>Yon fich pa antrepriz, enprime oswa PDF</span></div><em>›</em></button>
+    <button class="carte bleu" data-go="istwo"><span class="emo">🕘</span><div><b>Istorik</b><span>Tout rapò ak fich ki anrejistre</span></div><em>›</em></button>
+  </div>
+  <button class="lien" id="fermer">Fèmen aplikasyon an</button>
+</section>
+
+<!-- Rapport journalier -->
+<section id="rapo" class="ecran">
+  <header class="entete"><button class="retour" data-go="menu">‹</button><b>Rapò chak jou</b></header>
+  <div class="corps">
+    <label class="champ">Dat<input type="date" id="r-date" class="in"></label>
+    <p class="msg" id="r-msg"></p>
+
+    <div class="bloc">
+      <h2 class="bleu">Konto Micro Centre Bero</h2>
+      <div class="grille3">
+        <label class="champ">Meter ouvèti<input id="r-mo" class="in ri" inputmode="decimal"></label>
+        <label class="champ">Meter fèmti<input id="r-mf" class="in ri" inputmode="decimal"></label>
+        <label class="champ">Pri galon<input id="r-pg" class="in ri" inputmode="decimal"></label>
+      </div>
+      <div class="calc"><span>Galon vann</span><b id="r-gal">0</b></div>
+      <div class="calc"><span>Total</span><b id="r-tot">0 G</b></div>
+      <label class="champ">Vant kach (si genyen)<input id="r-cash" class="in ri" inputmode="decimal" placeholder="Kite vid si pa gen"></label>
+    </div>
+
+    <div class="bloc">
+      <h2 class="vert">Stòk Clear Gas</h2>
+      <p class="sous">Bonbòn disponib ouvèti</p>
+      <div class="grille3">
+        <label class="champ">25 lbs<input id="r-oa" class="in ri" inputmode="numeric"></label>
+        <label class="champ">50 lbs<input id="r-ob" class="in ri" inputmode="numeric"></label>
+        <label class="champ">100 lbs<input id="r-oc" class="in ri" inputmode="numeric"></label>
+      </div>
+      <p class="sous">Bonbòn ki vann jodi a</p>
+      <div class="grille2">
+        <label class="champ">25 lbs (5 galon)<input id="r-va" class="in ri" inputmode="numeric" placeholder="0"></label>
+        <label class="champ">100 lbs (20 galon)<input id="r-vc" class="in ri" inputmode="numeric" placeholder="0"></label>
+        <label class="champ">50 lbs (10 galon)<input id="r-vb" class="in ri" inputmode="numeric" placeholder="0"></label>
+        <label class="champ">50 lbs (13 galon)<input id="r-vb13" class="in ri" inputmode="numeric" placeholder="0"></label>
+      </div>
+      <div class="calc"><span>Disponib fèmti, 25 lbs</span><b id="r-fa">0</b></div>
+      <div class="calc"><span>Disponib fèmti, 50 lbs</span><b id="r-fb">0</b></div>
+      <div class="calc"><span>Disponib fèmti, 100 lbs</span><b id="r-fc">0</b></div>
+    </div>
+
+    <div class="bloc">
+      <h2 class="bleu">Vant bonbòn</h2>
+      <div class="calc"><span>Total bonbòn</span><b id="r-grand">0 G</b></div>
+    </div>
+
+    <button class="gros" id="r-save">Anrejistre epi ekspòte Excel</button>
+  </div>
+</section>
+
+<!-- Historique -->
+<section id="istwo" class="ecran">
+  <header class="entete"><button class="retour" data-go="menu">‹</button><b>Istorik</b></header>
+  <div class="corps">
+    <label class="champ">Mwa<input type="month" id="h-mois" class="in"></label>
+    <div class="onglets" id="h-tabs"><button data-tab="rapo" class="on">Rapò</button><button data-tab="fich">Fich</button></div>
+    <div class="resume" id="h-resume"></div>
+    <div id="h-liste"></div>
+  </div>
+</section>
+
+<!-- Fiches entreprises -->
+<section id="fich" class="ecran">
+  <header class="entete"><button class="retour" data-go="menu">‹</button><b>Fich antrepriz</b></header>
+  <div class="corps">
+    <label class="champ">Non antrepriz la<input id="f-ent" class="in" placeholder="Egzanp: Village Nadia"></label>
+    <label class="champ">Peryòd<input id="f-per" class="in"></label>
+    <h3 class="sous">Pwodwi yo</h3>
+    <div id="f-lignes"></div>
+    <button class="lien" id="f-add" type="button">+ Ajoute yon liy</button>
+    <h3 class="sous">Apèsi fich la</h3>
+    <div id="fiche" class="fiche"></div>
+    <div class="deux">
+      <button class="gros vertb" id="f-save">Anrejistre</button>
+      <button class="gros" id="f-print">Enprime / PDF</button>
+    </div>
+    <button class="lien" id="f-new" type="button">Nouvo fich</button>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="excel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
