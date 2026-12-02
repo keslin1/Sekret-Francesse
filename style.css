@@ -154,8 +154,8 @@ button { font: inherit; cursor: pointer; }
 .sel2 .info b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sel2 .info span { font-size: 12px; color: var(--doux); }
 .sel2 em { font-style: normal; font-weight: 700; font-size: 13px; white-space: nowrap; }
-#pdf-zone .pdf-page { background: #fff; margin: 0 auto; }
-#pdf-zone .fiche { width: 700px; margin: 0 auto; border: 0; padding: 24px; }
+.pdf-page { background: #fff; margin: 0 auto; }
+.pdf-page .fiche { width: 700px; margin: 0 auto; border: 0; padding: 24px; }
 #pdf-zone { position: fixed; left: -10000px; top: 0; width: 700px; background: #fff; }
 #toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: var(--texte); color: #fff; padding: 10px 16px; border-radius: 20px; font-size: 14px; opacity: 0; pointer-events: none; transition: .2s; max-width: 90%; text-align: center; z-index: 20; }
 #toast.on { opacity: 1; transform: translateX(-50%); }

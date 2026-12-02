@@ -210,8 +210,7 @@
     var reglement = P.p > 0
       ? '<p><span class="k">Mode de paiement</span><b>' + esc(f.mode || '') + '</b></p><p><span class="k">Date de paiement</span><b>' + (f.dpay ? dmy(f.dpay) : '—') + '</b></p>'
       : '<p><span class="k">Aucun paiement reçu</span></p>';
-    return
-      '<div class="f-haut"><div class="f-id"><img src="cleargas.jpg" class="f-logo" alt="">' +
+    return '<div class="f-haut"><div class="f-id"><img src="cleargas.jpg" class="f-logo" alt="">' +
       '<div class="f-adr"><b>CLEAR GAS</b><span>Rue du Vivier Hall #66</span><span>cleargashaiti@gmail.com</span><span>+509 32 32 8311 / +509 47 17 1871</span></div></div>' +
       '<div class="f-ref"><b>N° ' + esc(numAff(f)) + '</b><span>Date : ' + dmy(f.date) + '</span></div></div>' +
       '<div class="f-titre"><h2>FICHE DE VENTE</h2><p>' + esc(f.periode || '') + '</p></div>' +
