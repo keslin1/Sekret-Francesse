@@ -31,7 +31,8 @@
   <div class="cartes">
     <button class="carte bleu" data-go="rapo"><span class="emo">📋</span><div><b>Rapport journalier</b><span>Rapport de vente du jour, export Excel</span></div><em>›</em></button>
     <button class="carte vert" data-go="fich"><span class="emo">🧾</span><div><b>Fiches de vente</b><span>Une fiche par client, impression ou PDF</span></div><em>›</em></button>
-    <button class="carte bleu" data-go="istwo"><span class="emo">🕘</span><div><b>Historique</b><span>Tous les rapports et fiches enregistrés</span></div><em>›</em></button>
+    <button class="carte bleu" data-go="istwo"><span class="emo">🕘</span><div><b>Historique</b><span>Consulter, modifier ou supprimer</span></div><em>›</em></button>
+    <button class="carte vert" data-go="envoi"><span class="emo">📤</span><div><b>Boîte d’envoi</b><span>Sélectionner des documents et les envoyer par e-mail</span></div><em>›</em></button>
   </div>
   <button class="lien" id="fermer">Fermer l’application</button>
 </section>
@@ -91,14 +92,24 @@
     <label class="champ">Mois<input type="month" id="h-mois" class="in"></label>
     <div class="onglets" id="h-tabs"><button data-tab="rapo" class="on">Rapports</button><button data-tab="fich">Fiches</button></div>
     <div class="resume" id="h-resume"></div>
-    <button class="lien" id="h-all" type="button">Tout sélectionner / désélectionner</button>
     <div id="h-liste"></div>
   </div>
-  <div class="barre" id="h-barre">
-    <div class="barre-t"><span id="h-nb">0 élément sélectionné</span><button id="h-clear" type="button">Vider</button></div>
+</section>
+
+<!-- Boîte d'envoi -->
+<section id="envoi" class="ecran">
+  <header class="entete"><button class="retour" data-go="menu">‹</button><b>Boîte d’envoi</b></header>
+  <div class="corps">
+    <p class="note">Cochez les rapports et les fiches à envoyer à hdmagloire@gmail.com.</p>
+    <div class="onglets trois" id="e-tabs"><button data-tab="tout" class="on">Tous</button><button data-tab="rapo">Rapports</button><button data-tab="fich">Fiches</button></div>
+    <button class="lien" id="e-all" type="button">Tout sélectionner / désélectionner</button>
+    <div id="e-liste"></div>
+  </div>
+  <div class="barre" id="e-barre">
+    <div class="barre-t"><span id="e-nb">0 élément sélectionné</span><button id="e-clear" type="button">Vider</button></div>
     <div class="deux">
-      <button class="gros vertb" id="h-part" type="button">Partager les fichiers</button>
-      <button class="gros" id="h-mail" type="button">Ouvrir Gmail</button>
+      <button class="gros vertb" id="e-part" type="button">Partager les fichiers</button>
+      <button class="gros" id="e-mail" type="button">Ouvrir Gmail</button>
     </div>
     <p class="note">Envoi de cleargashaiti@gmail.com vers hdmagloire@gmail.com : vérifiez que ce compte est actif dans Gmail.</p>
   </div>
@@ -140,9 +151,8 @@
     <div id="fiche" class="fiche"></div>
     <div class="deux">
       <button class="gros vertb" id="f-save">Enregistrer</button>
-      <button class="gros" id="f-print">Imprimer / PDF</button>
+      <button class="gros" id="f-pdf">Télécharger le PDF</button>
     </div>
-    <button class="lien" id="f-pdf" type="button">Télécharger le PDF</button>
     <button class="lien" id="f-new" type="button">Nouvelle fiche</button>
   </div>
 </section>

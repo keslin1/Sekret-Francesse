@@ -267,11 +267,6 @@
     drawFiche(); return true;
   }
   $('#f-save').onclick = function () { if (sauver()) toast('Fiche ' + FI.num + ' enregistrée'); };
-  $('#f-print').onclick = function () {
-    if (!sauver()) return;
-    var t = document.title; document.title = FI.num + ' ' + FI.entreprise.trim().replace(/\s+/g, '_');
-    window.print(); setTimeout(function () { document.title = t; }, 1500);
-  };
   ENTER.fich = function () { if (!FI) newFiche(); };
 
   /* PDF de la fiche (bibliothèque chargée à la demande) */
@@ -290,23 +285,33 @@
   async function blobF(f) {
     await chargerPdf();
     var z = $('#pdf-zone');
-    z.innerHTML = '<div class="fiche">' + ficheHTML(f) + '</div>';
+    z.innerHTML = '<div class="pdf-page"><div class="fiche">' + ficheHTML(f) + '</div></div>';
+    var wrap = z.firstChild, fiche = wrap.firstChild;
     await Promise.all(Array.prototype.map.call(z.querySelectorAll('img'), function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); }));
-    var blob = await html2pdf().set({ margin: 10, image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(z.firstChild).outputPdf('blob');
+    // Une seule page A4 : on élargit le cadre si la fiche est haute, pour que tout tienne sur la page
+    var W = Math.max(700, Math.ceil((fiche.offsetHeight || 0) / 1.43));
+    wrap.style.width = W + 'px'; z.style.width = W + 'px';
+    var worker = html2pdf().set({ margin: 10, image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: W }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(wrap).toPdf();
+    var pdf = await worker.get('pdf');
+    while (pdf.internal.getNumberOfPages() > 1) pdf.deletePage(pdf.internal.getNumberOfPages());
+    var blob = new Blob([pdf.output('arraybuffer')], { type: 'application/pdf' });
     z.innerHTML = '';
     return blob;
   }
   $('#f-pdf').onclick = async function () {
     if (!sauver()) return;
     toast('Création du PDF…');
-    try { await sortir(await blobF(FI), nomF(FI)); } catch (e) { toast('Erreur PDF : ' + (e.message || e)); }
+    try {
+      var b = await blobF(FI);
+      telecharger(new File([b], nomF(FI), { type: 'application/pdf' }));
+      toast('PDF téléchargé : ' + nomF(FI));
+    } catch (e) { toast('Erreur PDF : ' + (e.message || e)); }
   };
-
 
   /* ---------- Historique ---------- */
   var hTab = 'rapo';
   var sel = {};
-  function renderH0() {
+  function renderH() {
     var m = $('#h-mois').value || iso(new Date()).slice(0, 7), box = $('#h-liste'), res = $('#h-resume');
     $$('#h-tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === hTab); });
     if (hTab === 'rapo') {
@@ -316,7 +321,7 @@
       res.innerHTML = '<div><b>' + L.length + '</b><span>rapports</span></div><div><b>' + grp(gal) + '</b><span>gallons vendus</span></div><div><b>' + G(tg + bon) + '</b><span>total général</span></div>';
       box.innerHTML = L.length ? L.map(function (d) {
         var c = calcR(d);
-        return '<div class="item"><div class="it-t"><label class="sel"><input type="checkbox" data-sel="r:' + d.date + '"' + (sel['r:' + d.date] ? ' checked' : '') + '><b>' + dmy(d.date) + '</b></label><span>' + G(c.totG + c.bon) + '</span></div>' +
+        return '<div class="item"><div class="it-t"><b>' + dmy(d.date) + '</b><span>' + G(c.totG + c.bon) + '</span></div>' +
           '<p>' + grp(c.gal) + ' gallons (' + G(c.totG) + '), bonbonnes ' + G(c.bon) + '</p>' +
           '<div class="acts"><button data-act="xl" data-id="' + d.date + '">Excel</button><button data-act="edit" data-id="' + d.date + '">Modifier</button><button data-act="del" data-id="' + d.date + '" class="rouj">Supprimer</button></div></div>';
       }).join('') : '<p class="vid">Aucun rapport pour ce mois.</p>';
@@ -325,7 +330,7 @@
       res.innerHTML = '<div><b>' + Fs.length + '</b><span>fiches</span></div><div><b>' + G(Fs.reduce(function (s, f) { return s + totF(f); }, 0)) + '</b><span>total</span></div>';
       box.innerHTML = Fs.length ? Fs.map(function (f) {
         var P = pay(f);
-        return '<div class="item"><div class="it-t"><label class="sel"><input type="checkbox" data-sel="f:' + f.id + '"' + (sel['f:' + f.id] ? ' checked' : '') + '><b>' + esc(f.entreprise) + '</b></label><span>' + G(totF(f)) + '</span></div>' +
+        return '<div class="item"><div class="it-t"><b>' + esc(f.entreprise) + '</b><span>' + G(totF(f)) + '</span></div>' +
           '<p>' + esc(f.num || 'Sans numéro') + ', ' + dmy(f.date) + (P.st ? ', ' + P.st : '') + (P.c > 0 && P.p > 0 ? ' (crédit : ' + G(P.c) + ')' : '') + '</p>' +
           '<div class="acts"><button data-act="open" data-id="' + f.id + '">Ouvrir</button><button data-act="del" data-id="' + f.id + '" class="rouj">Supprimer</button></div></div>';
       }).join('') : '<p class="vid">Aucune fiche pour ce mois.</p>';
@@ -349,9 +354,8 @@
   });
   ENTER.istwo = function () { if (!$('#h-mois').value) $('#h-mois').value = iso(new Date()).slice(0, 7); renderH(); };
 
-  /* ---------- Sélection et envoi par e-mail ---------- */
+  /* ---------- Boîte d’envoi : sélection et envoi par e-mail ---------- */
   var EXPE = 'cleargashaiti@gmail.com', DEST = 'hdmagloire@gmail.com';
-  function renderH() { renderH0(); majBarre(); }
   function itemsSel() {
     var R = ls.get('cg_rapports', {}), F = ls.get('cg_fiches', {}), out = [];
     Object.keys(sel).forEach(function (k) {
@@ -363,8 +367,8 @@
   }
   function majBarre() {
     var k = itemsSel().length;
-    $('#h-barre').classList.toggle('on', k > 0);
-    $('#h-nb').textContent = k + (k > 1 ? ' éléments sélectionnés' : ' élément sélectionné');
+    $('#e-barre').classList.toggle('on', k > 0);
+    $('#e-nb').textContent = k + (k > 1 ? ' éléments sélectionnés' : ' élément sélectionné');
   }
   function sujetMail(items) {
     var ds = items.map(function (i) { return i.date; }).sort(), a = ds[0], b = ds[ds.length - 1];
@@ -410,19 +414,38 @@
     toast('Fichiers téléchargés. Joignez-les dans le message Gmail.');
     setTimeout(function () { ouvrirGmail(items); }, 900);
   }
-  $('#h-liste').addEventListener('change', function (e) {
+  $('#e-liste').addEventListener('change', function (e) {
     var k = e.target.dataset && e.target.dataset.sel; if (!k) return;
     if (e.target.checked) sel[k] = 1; else delete sel[k];
     majBarre();
   });
-  $('#h-all').onclick = function () {
-    var boxes = $$('#h-liste input[data-sel]'), tout = boxes.length > 0 && boxes.every(function (b) { return b.checked; });
+  $('#e-all').onclick = function () {
+    var boxes = $$('#e-liste input[data-sel]'), tout = boxes.length > 0 && boxes.every(function (b) { return b.checked; });
     boxes.forEach(function (b) { if (tout) delete sel[b.dataset.sel]; else sel[b.dataset.sel] = 1; });
-    renderH();
+    renderE();
   };
-  $('#h-clear').onclick = function () { sel = {}; renderH(); };
-  $('#h-part').onclick = partager;
-  $('#h-mail').onclick = function () { var it = itemsSel(); if (!it.length) { toast('Sélectionnez au moins un élément.'); return; } ouvrirGmail(it); };
+  $('#e-clear').onclick = function () { sel = {}; renderE(); };
+  $('#e-part').onclick = partager;
+  $('#e-mail').onclick = function () { var it = itemsSel(); if (!it.length) { toast('Sélectionnez au moins un élément.'); return; } ouvrirGmail(it); };
+
+  var eTab = 'tout';
+  function renderE() {
+    $$('#e-tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === eTab); });
+    var R = Object.values(ls.get('cg_rapports', {})).map(function (d) {
+      var c = calcR(d);
+      return { k: 'r:' + d.date, t: 'r', date: d.date, titre: 'Rapport du ' + dmy(d.date), sous: 'Rapport journalier, Excel', mont: c.totG + c.bon };
+    });
+    var F = Object.values(ls.get('cg_fiches', {})).map(function (f) {
+      return { k: 'f:' + f.id, t: 'f', date: f.date, titre: f.entreprise, sous: (f.num || 'Sans numéro') + ', ' + dmy(f.date) + ', PDF', mont: totF(f) };
+    });
+    var L = (eTab === 'rapo' ? R : eTab === 'fich' ? F : R.concat(F)).sort(function (x, y) { return y.date.localeCompare(x.date) || x.t.localeCompare(y.t); });
+    $('#e-liste').innerHTML = L.length ? L.map(function (it) {
+      return '<label class="item sel2"><input type="checkbox" data-sel="' + it.k + '"' + (sel[it.k] ? ' checked' : '') + '><span class="ico">' + (it.t === 'r' ? '📊' : '🧾') + '</span><div class="info"><b>' + esc(it.titre) + '</b><span>' + esc(it.sous) + '</span></div><em>' + G(it.mont) + '</em></label>';
+    }).join('') : '<p class="vid">Aucun document enregistré pour le moment.</p>';
+    majBarre();
+  }
+  $('#e-tabs').addEventListener('click', function (e) { var b = e.target.closest('button[data-tab]'); if (b) { eTab = b.dataset.tab; renderE(); } });
+  ENTER.envoi = renderE;
 
   /* ---------- Démarrage ---------- */
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
